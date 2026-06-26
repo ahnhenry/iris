@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title></title>
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <link href="/static/index.css" rel="stylesheet">
+  <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+</head>
+<body>
+<div class="header">
+  <div class="date"> {{ day }} {{ month }} {{ date }}, {{ year }} </div>
+  <div class="logo">
+      <h1 class="iris" ><a class="iris-link" href="/">iris</a></h1>
+      <p class="logo-subtitle">Envision wisdom.</p>
+  </div>
+  <div class="navigation">
+      {% if session['email'] and session['role'] == 'editor' %}                   <!-- EDITOR -->
+      <a href="" class="nav">Account</a>
+      <a href="/yourarticles" class="nav">Your Articles</a>
+      <a href="/logout" class="nav">Log Out</a>
+
+      {% elif session['role'] == 'admin' %}                   <!-- ADMIN -->
+      <a href="/applicants" class="nav">Applicants</a>
+      <a href="/logout" class="nav">Log out</a>
+
+      {% endif %}
+  </div>
+</div>
+<div class="cat-list">
+  <a href="{{ url_for('category', name='Fashion') }}" class="cat">Fashion</a>
+  <a href="{{ url_for('category', name='Culture') }}" class="cat">Culture</a>
+  <a href="{{ url_for('category', name='Music') }}" class="cat">Music</a>
+  <a href="{{ url_for('category', name='Cinema') }}" class="cat">Cinema</a>
+  <a href="{{ url_for('category', name='Interviews') }}" class="cat">Interviews</a>
+  <a href="{{ url_for('category', name='Beauty') }}" class="cat">Beauty</a>
+  <a href="{{ url_for('category', name='Living') }}" class="cat">Living</a>
+</div>
+
+<div class="content">
+  <h1>'{{ articles['title'] }}' ({{ id }}) written by {{ author['display_name'] }} </h1>
+  <p class="note">{{ author['email'] }} </p><br>
+  <form class="new-article">
+        <img src="{{ articles['cover'] }}">
+        <label for="title">Title</label>
+        <input type="text" id="title" name='title'  value="{{ articles['title'] }}" disabled><br>
+        <label for="subtitle" >Subtitle</label>
+        <input type="text" id="subtitle" name='subtitle' value="{{ articles['subtitle'] }}" disabled><br>
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="{{ category['name'] }}" disabled><br>
+        <label for="content">Content</label>
+        <div style="font-family: 'Times New Roman', Times, serif;
+            text-align: left;
+            font-size: large;
+            color: black;
+            margin:0;
+            border: 1px solid gray;
+            border-radius: 5px;
+            padding-left: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;">
+        <p>{{ articles['body'] | safe }} </p></div>
+  </form><br>
+    <form action="{{ url_for('submit_review', id=id) }}" class="new-article"  method="POST" >
+
+        <label for="comment">Comment</label>
+        <input type="text" id="comment" name="comment" placeholder="Add comment..." required><br>
+
+        <button type="submit" class="submit" name="submit" id="submit" value="submit">Submit Review</button>
+        <button type="submit" class="submit" name="publish" id="publish" value="publish">Publish</button>
+    </form>
+  
+  </div>
+
+
+</body>
+</html>

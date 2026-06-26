@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}iris. - new magazine{% endblock %}
+{% block content %}
+<div class="content">
+    <h1>Make public new issue</h1>
+    <p style="color: red; text-align: center; font-weight: bold;"> {{ error }}</p>
+    <form action="/newmagazine" class="new-article" method="POST" enctype="multipart/form-data">
+        <label for="cover">Magazine Cover:</label>
+            <input type="file" name="cover" id="cover" accept="image/png, image/jpeg" REQ><br>
+        <label for="name">Issue Name:</label>
+            <input type="text" name="name" id="name" required>
+        <label for="number">Issue No:</label>
+            <input type="number" name="number" id="number" placeholder="e.g: 1" required>
+        <label for="month">Issue Month</label>
+            <input type="month" name="month" id="month" required>
+        <label for="year">Issue Year</label>
+            <input type="number" name="year" id="year" max="2026" min="2000" required> 
+        <label for="link">Issue Link</label>
+            <input type="url" name="link" id="link"  required> 
+        <button type="submit" class="submit">Publish</button>
+    </form>
+</div>
+{% endblock %}

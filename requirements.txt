@@ -1,0 +1,4 @@
+flask
+argon2-cffi
+flask-mail
+gunicorn

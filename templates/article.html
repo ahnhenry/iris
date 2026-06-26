@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}iris - {{ article['title'] }}{% endblock %}
+{% block content %}
+
+    <div class="content">
+        <div class="article">
+            <div class="article-header">
+                <img class="article-img ignore-me" src="{{ article['cover'] }}">
+                <div class="article-text">
+                    <a href="{{ url_for('category', name=category[0]) }}"><h3 class="article-category">{{ category[0] }}</h3></a>
+                    <h2 class="article-title">{{ article['title'] }}</h2>
+                    <p class="article-subtitle">{{ article['subtitle'] }}</p>
+                    <p class="article-date">{{ published }}</p>
+                    <p class="article-author"><strong>Written by: </strong>{{ author[0] }}</p> 
+                    <div class="article-divider"></div> <!--TO CHECK LATER-->
+                    <div class="article-body">
+                        <p> {{ article['body'] | safe }} </p>
+                    </div> 
+                </div>
+                
+                
+            </div>
+            
+        </div>
+        <div class="article-footer">
+            <!--LATER-->
+        </div>
+    </div>
+
+{% endblock %}

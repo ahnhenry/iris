@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <!-- BODY DISPLAY -->
+            <!-- SUBSCRIBE -->
+             {% if session['role'] not in ['editor', 'applicant', 'admin'] %}
+             <div class="subscribe-bar">
+                <a href="{{ issue[0]['link'] }}" class="mini-img"><img class="mini-img ignore-me" src="{{ issue[0]['cover'] }}"></a>
+                <p>Access the new Issue n°{{ issue[0]['issue'] }}: <i>{{ issue[0]['name'] }}</i>! </p> <!--WILL BE AUTOMATICALLY UPDATED BASED ON MOST RECENT ISSUE-->
+                <form action="/" method="POST">
+                    <input type="email" placeholder="e.g. name@email.com" name="email" id="email" required style="margin-right: 15px;">
+                    <button class="submit" type="submit" style="padding-left: 15px; padding-right: 15px; padding-top: 10px;">Subscribe</button>
+                </form>
+             </div>
+             {% endif %}
+             {% if session['role'] == 'admin' %}
+             <div class="subscribe-bar">
+                <a href="/newmagazine" class="submit" style="padding-left: 10px; padding-right: 10px; align-self: center; margin: auto; justify-content: center;">New Magazine</a>
+             </div>
+             {% endif %}
+            <!-- ARTICLE DISPLAY -->
+             <div class="content">
+                {% if error == 'Successfully subscribed!' %}
+                <p style="color: green;">{{ error }}</p>
+                {% else %}
+                <p style="color: red;">{{ error }}</p>
+                {% endif %}
+             <div class="articles-base">
+                    <div class="articles-left"> <!--WITH COVER DISPLAYED -->
+                        <div class="article-l">
+                            <a class="article-link" href="{{ url_for('article', id=articles[1]['id']) }}"><img class="a-l-img ignore-me" src="{{ articles[1]['cover'] }}"></a>
+                            <div class="left-text">
+                                <p class="a-l-cat">{{ articles_categories[1] }}</p>
+                                <a class="article-link" href="{{ url_for('article', id=articles[1]['id']) }}"><h2 class="a-l-title">{{ articles[1]['title'] }}</h2></a>
+                                <p class="a-l-author">By {{ articles_authors[1] }}</p>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="article-l">
+                            <a class="article-link" href="{{ url_for('article', id=articles[2]['id']) }}"><img class="a-l-img ignore-me" src="{{ articles[2]['cover'] }}"></a>
+                            <div class="left-text">
+                                <p class="a-l-cat">{{ articles_categories[2] }}</p>
+                                <a class="article-link" href="{{ url_for('article', id=articles[2]['id']) }}"><h2 class="a-l-title">{{ articles[2]['title'] }}</h2></a>
+                                <p class="a-l-author">By {{ articles_authors[2]}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="articles-center"> <!--WITH COVER DISPLAYED -->
+                        <a class="article-link" href="{{ url_for('article', id=articles[0]['id']) }}"><img class="a-c-img ignore-me" src="{{ articles[0]['cover'] }} "></a>
+                        <div class="center-text">
+                            <p class="a-c-cat">{{ articles_categories[0] }}</p>
+                            <a class="article-link" href="{{ url_for('article', id=articles[0]['id']) }}"><h2 class="a-c-title">{{ articles[0]['title'] }}</h2></a>
+                            <p class="a-c-sub">{{ articles[0]['subtitle'] }}</p>
+                            <p class="a-c-author">By {{ articles_authors[0] }}</p>
+                        </div>
+                    </div>
+
+                <div class="articles-right"> <!-- NO COVER DISPLAYED -->
+                    <div class="article-r">
+                        <div class="right-text">
+                            <p class="a-r-cat">{{ articles_categories[3] }}</p>
+                            <a class="article-link" href="{{ url_for('article', id=articles[3]['id']) }}"><h2 class="a-r-title">{{ articles[3]['title'] }}</h2></a>
+                            <p class="a-r-author">By {{ articles_authors[3] }}</p>
+                        </div>
+                        <a class="article-link" href="{{ url_for('article', id=articles[3]['id']) }}"><img class="a-r-img ignore-me" src="{{ articles[3]['cover'] }}"></a>
+                    </div>
+
+                    <div class="article-r">
+                        <div class="right-text">
+                            <p class="a-r-cat">{{ articles_categories[4] }}</p>
+                            <a class="article-link" href="{{ url_for('article', id=articles[4]['id']) }}"><h2 class="a-r-title">{{ articles[4]['title'] }}</h2></a>
+                            <p class="a-r-author">By {{ articles_authors[4]}}</p>
+                        </div>
+                        <a class="article-link" href="{{ url_for('article', id=articles[4]['id']) }}"><img class="a-r-img ignore-me" src="{{ articles[4]['cover'] }}"></a>
+                    </div>
+
+                    <div class="article-r">
+                        <div class="right-text">
+                            <p class="a-r-cat">{{ articles_categories[5] }}</p>
+                            <a class="article-link" href="{{ url_for('article', id=articles[5]['id']) }}"><h2 class="a-r-title">{{ articles[5]['title'] }}</h2></a>
+                            <p class="a-r-author">By {{ articles_authors[5] }}</p>
+                        </div>
+                        <a class="article-link" href="{{ url_for('article', id=articles[5]['id']) }}"><img class="a-r-img ignore-me" src="{{ articles[5]['cover'] }}"></a>
+                    </div>
+                    <div class="article-r">
+                        <div class="right-text">
+                            <p class="a-r-cat">{{ articles_categories[6] }}</p>
+                            <a class="article-link" href="{{ url_for('article', id=articles[6]['id']) }}"><h2 class="a-r-title">{{ articles[6]['title'] }}</h2></a>
+                            <p class="a-r-author">By {{ articles_authors[6] }}</p>
+                        </div>
+                        <a class="article-link" href="{{ url_for('article', id=articles[6]['id']) }}"><img class="a-r-img ignore-me" src="{{ articles[6]['cover'] }}"></a>
+                    </div>
+                </div>
+
+                
+             </div>
+             </div>
+
+            </body>
+            {% endblock %}
+

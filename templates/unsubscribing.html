@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>iris. — Unsubscribed</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+  <style>
+    .email-wrapper { max-width: 540px; margin: 60px auto; padding: 0 20px; font-family: 'Times New Roman', Times, serif; }
+    .email-header { text-align: center; padding-bottom: 24px; border-bottom: 1px solid #000; }
+    .email-body { text-align: center; padding: 40px 20px; }
+    .email-greeting { font-size: 13px; color: #888; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+    .email-headline { font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+    .email-subtext { font-size: 15px; color: #555; line-height: 1.7; max-width: 380px; margin: 0 auto 28px; }
+    .email-pill { display: inline-block; border: 1px solid #ccc; border-radius: 3px; padding: 8px 20px; font-size: 14px; color: #333; margin-bottom: 32px; }
+    .email-divider { border: none; border-top: 1px solid #e0e0e0; width: 60px; margin: 0 auto 28px; }
+    .resubscribe-btn { display: inline-block; background: #000; color: #fff; font-family: 'Times New Roman', Times, serif; font-size: 14px; letter-spacing: 0.04em; padding: 13px 32px; text-decoration: none; border: 1px solid #000; }
+    .resubscribe-btn:hover { background: #fff; color: #000; }
+    .email-footer { text-align: center; padding-top: 24px; border-top: 1px solid #000; margin-top: 40px; }
+    .email-footer-logo { font-size: 22px; }
+    .email-footer-text { font-size: 12px; color: #aaa; margin-top: 8px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- header -->
+<div class="header">
+  <div class="logo">
+    <h1 class="iris"><a class="iris-link" href="/">iris</a></h1>
+    <p class="logo-subtitle">Envision wisdom.</p>
+  </div>
+</div>
+
+<!-- unsubscribe content -->
+<div class="email-wrapper">
+  <div class="email-header">
+
+  </div>
+
+  <div class="email-body">
+    <p class="email-greeting">Unsubscribe</p>
+    <h1 class="email-headline">Enter your email below:</h1>
+    <form action="/unsubscribing" method="POST">
+        <input type="email" placeholder="name@email.com" name="email" id="email" required><br>
+        <button type="submit" style="margin-top: 5%; padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: large;
+    cursor: pointer;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: black;
+    border: none;
+    border-radius: 5px;
+    color: white;">Unsubscribe</button>
+    </form>
+
+    <p class="note" style="color: red; text-align: center; margin-top: 10%;"> {{ message }}</p>
+
+
+    {% if message == 'Unsubscribed successfully.' %}
+    <p class="email-subtext">
+      We're sorry to see you go. Your email address has been removed from our mailing list and you will no longer receive article notifications from iris.
+    </p>
+
+    <hr class="email-divider">
+    <p style="font-size:14px; color:#888; margin-bottom:16px;">Changed your mind?</p>
+    <a href="{{ url_for('index') }}" class="resubscribe-btn">Resubscribe</a>
+    {% endif %}
+
+  </div>
+
+  <div class="email-footer">
+    <div class="email-footer-logo">iris.</div>
+
+    {% if message == 'Unsubscribed successfully.' %}
+    <p class="email-footer-text">
+      You are no longer subscribed to iris.<br>
+      This action cannot be undone except by resubscribing.
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

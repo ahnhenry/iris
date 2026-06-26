@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %} iris. - {{ name }} {% endblock %}
+{% block content %}
+<div class="content">
+    {% if session.get('role') == 'editor' %}
+    <br>
+    <br>
+    <a class="submit" style="padding-left: 10px; padding-right: 10px; text-decoration: none;" href="/submit">Publish New Article</a><br>
+    {% endif %}
+    {% if articles %}
+    <div class="articles-grid">
+        {% for art in articles %}
+        <div class="article-grid-item">
+            <p class="a-l-cat" style="text-align: center;">{{ art['status'] }}</p>
+            {% if art['status']  == 'published' %}
+            <a class="article-link" href="{{ url_for('article', id=art['id']) }}"><img class="a-grid-img ignore-me" src="{{ art['cover'] }}"></a>
+            {% else %}
+            <a class="article-link" href="{{ url_for('submit_draft', id=art['id']) }}"><img class="a-grid-img ignore-me" src="{{ art['cover'] }}"></a>
+            {% endif %}
+            <div class="grid-text">
+                <p class="a-l-cat">{{ articles_categories[loop.index0] }}</p>
+                {% if art['status']  == 'published' %}
+                    <a class="article-link" href="{{ url_for('article', id=art['id']) }}"><h2 class="a-l-title">{{ art['title'] }}</h2></a>
+                {% else %}
+                    <a class="article-link" href="{{ url_for('submit_draft', id=art['id']) }}"><h2 class="a-l-title">{{ art['title'] }}</h2></a>
+                {% endif %}
+                <p class="a-l-sub">{{ art['subtitle'] }}</p><br>
+                {% if art['status'] == 'draft' %}
+                <a class="submit" href="{{ url_for('submit_draft', id=art['id']) }}" style="text-align: center;" >Edit</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="note" style="text-align: center;">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}

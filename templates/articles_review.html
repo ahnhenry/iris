@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %} iris. - under review {% endblock %}
+{% block content %}
+<div class="content">
+    {% if articles %}
+    <div class="articles-grid">
+        {% for art in articles %}
+        <div class="article-grid-item">
+            <p class="a-l-cat" style="text-align: center;">{{ art['status'] }}</p>
+            <img class="a-grid-img ignore-me" src="{{ art['cover'] }}">
+            <div class="grid-text">
+                <p class="a-l-cat">{{ articles_categories[loop.index0] }}</p>
+                <p class="a-l-cat">{{ articles_authors[loop.index0] }}</p>
+                <h2 class="a-l-title">{{ art['title'] }}</h2>
+                <p class="a-l-sub">{{ art['subtitle'] }}</p><br>
+                <a class="submit" href="{{ url_for('review_article', id=art['id']) }}" style="text-align: center; text-decoration: none;" >Review</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="note" style="text-align: center;"> No articles available for review.</p>
+    {% endif %}
+</div>
+{% endblock %}

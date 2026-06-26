@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %} iris. - {{ name }} {% endblock %}
+{% block content %}
+<div class="content">
+    <h2>{{ name }}</h2>
+    {% if articles %}
+    <div class="articles-grid">
+        {% for art in articles %}
+        <div class="article-grid-item">
+            <a class="article-link" href="{{ url_for('article', id=art['id']) }}"><img class="a-grid-img ignore-me" src="{{ art['cover'] }}"></a>
+            <div class="grid-text">
+                <a class="article-link" href="{{ url_for('article', id=art['id']) }}"><h2 class="a-l-title">{{ art['title'] }}</h2></a>
+                <p class="a-l-sub">{{ art['subtitle'] }}</p>
+                <p class="a-l-author">By {{ articles_authors[loop.index0] }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="note" style="text-align: center;">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <title>{% block title %}iris. —  home{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    </head>
+    <body>
+        <!-- header-->
+        
+            <div class="header">
+                <div class="date"> {{ day }} {{ month }} {{ date }}, {{ year }} </div>
+                <div class="logo">
+                    <h1 class="iris" ><a class="iris-link" href="/">iris</a></h1>
+                    <p class="logo-subtitle">Envision wisdom.</p>
+                </div>
+                <div class="navigation">
+                    {% if session['email'] and session['role'] == 'editor' %}                   <!-- EDITOR -->
+                    <a href="" class="nav">Account</a>
+                    <a href="/yourarticles" class="nav">Your Articles</a>
+                    <a href="/logout" class="nav">Log Out</a>
+
+                    {% elif session['role'] == 'applicant' %}                   <!-- APPLICANT -->
+                    <a href="" class="nav">Your application</a>
+                    <a href="/logout" class="nav">Log out</a>
+
+                    {% elif session['role'] == 'admin' %}                   <!-- ADMIN -->
+                    <a href="/applicants" class="nav">Applicants</a>
+                    <a href="/review" class="nav">Review</a>
+                    <a href="/logout" class="nav">Log out</a>
+
+                    {% else %}                                               <!-- USER -->
+                    <a href="/issues" class="nav">Issues</a>
+                    <a href="/signup" class="nav">Become an Editor</a>
+                    <a href="/signin" class="nav">Sign In</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="cat-list">
+                <a href="{{ url_for('category', name='Fashion') }}" class="cat">Fashion</a>
+                <a href="{{ url_for('category', name='Culture') }}" class="cat">Culture</a>
+                <a href="{{ url_for('category', name='Music') }}" class="cat">Music</a>
+                <a href="{{ url_for('category', name='Cinema') }}" class="cat">Cinema</a>
+                <a href="{{ url_for('category', name='Interviews') }}" class="cat">Interviews</a>
+                <a href="{{ url_for('category', name='Beauty') }}" class="cat">Beauty</a>
+                <a href="{{ url_for('category', name='Living') }}" class="cat">Living</a>
+
+            </div>
+            
+            {% block content %}
+            {% endblock %}
+</body>
+</html>

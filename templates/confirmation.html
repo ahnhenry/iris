@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>iris. — Subscription Confirmed</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+  <style>
+    .email-wrapper { max-width: 540px; margin: 60px auto; padding: 0 20px; font-family: 'Times New Roman', Times, serif; }
+    .email-header { text-align: center; padding-bottom: 24px; border-bottom: 1px solid #000; }
+    .email-body { text-align: center; padding: 40px 20px; }
+    .email-greeting { font-size: 13px; color: #888; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+    .email-headline { font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+    .email-subtext { font-size: 15px; color: #555; line-height: 1.7; max-width: 380px; margin: 0 auto 28px; }
+    .email-pill { display: inline-block; border: 1px solid #ccc; border-radius: 3px; padding: 8px 20px; font-size: 14px; color: #333; margin-bottom: 32px; }
+    .email-divider { border: none; border-top: 1px solid #e0e0e0; width: 60px; margin: 0 auto 32px; }
+    .email-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-bottom: 36px; }
+    .email-cat { font-size: 12px; color: #888; letter-spacing: 0.06em; text-transform: uppercase; }
+    .email-footer { text-align: center; padding-top: 24px; border-top: 1px solid #000; }
+    .email-footer-logo { font-size: 22px; }
+    .email-footer-text { font-size: 12px; color: #aaa; margin-top: 8px; line-height: 1.6; }
+    .email-unsub { font-size: 12px; color: #bbb; margin-top: 12px; }
+    .email-unsub a { color: #bbb; }
+  </style>
+</head>
+<body>
+
+<!-- confirmation content -->
+<div class="email-wrapper">
+  <div class="email-header">
+    <div class="logo-name" style="font-size:56px; letter-spacing:-1px; line-height:1;">iris.</div>
+    <p class="logo-subtitle">Envision wisdom.</p>
+  </div>
+
+  <div class="email-body">
+    <p class="email-greeting">Subscription Confirmed</p>
+    <h1 class="email-headline">Thank you for subscribing.</h1>
+    <p class="email-subtext">
+      You'll be among the first to know when new articles go live — from fashion and culture to cinema, music, and beyond.
+    </p>
+
+    <div class="email-pill">{{ email }}</div>
+
+    <hr class="email-divider">
+
+  </div>
+
+  <div class="email-footer">
+    <div class="email-footer-logo">iris.</div>
+    <p class="email-footer-text">
+      You are receiving this because you subscribed at iris.<br>
+    </p>
+    <p class="email-unsub"><a href="{{ unsub_url }}">Unsubscribe</a></p>
+  </div>
+</div>
+
+</body>
+</html>

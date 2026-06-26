@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Applicants{% endblock %}
+{% block content %}
+<div class="applicants">
+    <p style="color: gray;"> {{ error }} </p>
+        {% for app in applicants %}
+        <form action="{{ url_for('approve_applicant', email=app['email'] )}}" method="POST">
+        <div class="applicant">
+            <h2 style="margin:0">{{ app['Display_name'] }}</h2>
+            <p>Email: {{ app['email'] }} </p>
+            <p>Bio: " {{ app['bio'] }} " </p>
+            <button class="submit" type="submit">Approve</button>
+        </div>
+        </form>
+        {% endfor %}
+    
+</div>
+{% endblock %}
